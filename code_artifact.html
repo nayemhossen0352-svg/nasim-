@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>বাংলাদেশ আহলেহাদীস যুবসংঘ | অফিসিয়াল ওয়েব পোর্টাল</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Hind Siliguri & Noto Sans Bengali -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            bengali: ['"Hind Siliguri"', '"Noto Sans Bengali"', 'sans-serif'],
+          },
+          colors: {
+            emeraldDeep: '#065f46',
+            emeraldMid: '#047857',
+            emeraldLight: '#10b981',
+            goldAccent: '#d97706',
+            goldSoft: '#f59e0b',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Islamic geometric pattern overlay */
+    .islamic-pattern {
+      background-color: #065f46;
+      background-image: radial-gradient(rgba(245, 158, 11, 0.14) 1px, transparent 1px),
+                        radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .fade-in {
+      animation: fadeIn 0.35s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #047857; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #065f46; }
+  </style>
+</head>
+<body class="font-bengali antialiased selection:bg-emerald-200 selection:text-emerald-900">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-sm w-full px-4 pointer-events-none"></div>
+
+  <!-- Top Utility Bar -->
+  <div class="bg-emeraldDeep text-emerald-50 text-xs sm:text-sm py-2 border-b border-emerald-700/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap justify-between items-center gap-2">
+      <div class="flex items-center gap-4 flex-wrap">
+        <span class="flex items-center gap-1.5">
+          <i class="fa-solid fa-star-and-crescent text-goldSoft"></i>
+          <span>কুরআন ও হাদীসের আলোকে জীবন গড়ি</span>
+        </span>
+        <span class="hidden md:inline text-emerald-400">|</span>
+        <span class="hidden md:flex items-center gap-1.5">
+          <i class="fa-solid fa-phone text-goldSoft text-xs"></i>
+          <span id="topbar-phone">+৮৮০ ১৭১২-০০০০০০</span>
+        </span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button onclick="toggleRoleView()" id="role-toggle-btn" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-800/80 hover:bg-goldAccent text-white transition text-xs font-medium border border-emerald-600 cursor-pointer">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span id="role-toggle-label">ভিউ: পাবলিক (অ্যাডমিন হতে ক্লিক করুন)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation Bar -->
+  <header class="sticky top-0 z-50 glass-nav border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <!-- Brand / Logo -->
+        <button onclick="switchTab('home')" class="flex items-center gap-3 text-left group cursor-pointer focus:outline-none">
+          <div id="header-logo-container" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-emerald-50 border-2 border-goldAccent/70 flex items-center justify-center overflow-hidden shadow-sm group-hover:scale-105 transition shrink-0">
+            <!-- Default SVG Emblem inserted by JS -->
+          </div>
+          <div>
+            <h1 id="header-org-name" class="text-lg sm:text-xl font-bold text-emeraldDeep leading-tight group-hover:text-emeraldMid transition">
+              বাংলাদেশ আহলেহাদীস যুবসংঘ
+            </h1>
+            <p id="header-org-tagline" class="text-xs text-amber-700 font-medium tracking-wide">
+              সত্য ও সুন্দরের পথে আমাদের যাত্রা
+            </p>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-1">
+          <button onclick="switchTab('home')" data-tab="home" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold transition cursor-pointer">হোম</button>
+          <button onclick="switchTab('about')" data-tab="about" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold transition cursor-pointer">আমাদের সম্পর্কে</button>
+          <button onclick="switchTab('members')" data-tab="members" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold transition cursor-pointer">সদস্য ও কমিটি</button>
+          <button onclick="switchTab('finance')" data-tab="finance" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold transition cursor-pointer">আর্থিক হিসাব ও দান</button>
+          <button onclick="switchTab('events')" data-tab="events" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold transition cursor-pointer">ইভেন্টসমূহ</button>
+          <button onclick="switchTab('notices')" data-tab="notices" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold transition cursor-pointer">নোটিশ ও গ্যালারি</button>
+          <button onclick="switchTab('admin')" data-tab="admin" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold transition cursor-pointer flex items-center gap-1.5">
+            <i class="fa-solid fa-gear text-xs"></i> অ্যাডমিন
+          </button>
+        </nav>
+
+        <!-- CTA + Mobile Menu Button -->
+        <div class="flex items-center gap-2">
+          <button onclick="switchTab('finance'); scrollToDonation();" class="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-goldAccent to-amber-500 hover:from-amber-600 hover:to-goldAccent text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-md hover:shadow-lg transition cursor-pointer">
+            <i class="fa-solid fa-hand-holding-heart"></i>
+            <span>দান করুন</span>
+          </button>
+          <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-emerald-50 text-emeraldDeep hover:bg-emerald-100 transition cursor-pointer" aria-label="মেনু">
+            <i id="mobile-menu-icon" class="fa-solid fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 py-3 space-y-1 shadow-lg">
+      <button onclick="switchTab('home'); toggleMobileMenu();" data-tab="home" class="mobile-nav-btn w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-3"><i class="fa-solid fa-house w-5 text-emeraldMid"></i> হোম</button>
+      <button onclick="switchTab('about'); toggleMobileMenu();" data-tab="about" class="mobile-nav-btn w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-3"><i class="fa-solid fa-circle-info w-5 text-emeraldMid"></i> আমাদের সম্পর্কে</button>
+      <button onclick="switchTab('members'); toggleMobileMenu();" data-tab="members" class="mobile-nav-btn w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-3"><i class="fa-solid fa-users w-5 text-emeraldMid"></i> সদস্য ও কমিটি</button>
+      <button onclick="switchTab('finance'); toggleMobileMenu();" data-tab="finance" class="mobile-nav-btn w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-3"><i class="fa-solid fa-wallet w-5 text-emeraldMid"></i> আর্থিক হিসাব ও দান</button>
+      <button onclick="switchTab('events'); toggleMobileMenu();" data-tab="events" class="mobile-nav-btn w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-3"><i class="fa-solid fa-calendar-days w-5 text-emeraldMid"></i> ইভেন্টসমূহ</button>
+      <button onclick="switchTab('notices'); toggleMobileMenu();" data-tab="notices" class="mobile-nav-btn w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-3"><i class="fa-solid fa-bullhorn w-5 text-emeraldMid"></i> নোটিশ ও গ্যালারি</button>
+      <button onclick="switchTab('admin'); toggleMobileMenu();" data-tab="admin" class="mobile-nav-btn w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-3"><i class="fa-solid fa-gear w-5 text-emeraldMid"></i> অ্যাডমিন প্যানেল</button>
+      <div class="pt-2 border-t border-slate-100">
+        <button onclick="switchTab('finance'); scrollToDonation(); toggleMobileMenu();" class="w-full bg-goldAccent text-white py-2.5 rounded-xl font-semibold flex items-center justify-center gap-2">
+          <i class="fa-solid fa-hand-holding-heart"></i> এখনই দান করুন
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="min-h-[75vh]">
+
+    <!-- ===================== HOME SECTION ===================== -->
+    <section id="tab-home" class="tab-section fade-in">
+      <!-- Hero Banner -->
+      <div class="islamic-pattern text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-emerald-950/70 via-emeraldDeep/50 to-emeraldMid/70"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative z-10">
+          <div class="grid lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7 space-y-6">
+              <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-amber-400/40 text-amber-200 text-xs sm:text-sm font-medium">
+                <i class="fa-solid fa-mosque"></i>
+                <span>বিসমিল্লাহির রাহমানির রাহীম</span>
+              </div>
+              <h2 class="text-3xl sm:text-5xl font-bold leading-tight">
+                কুরআন ও হাদীসের আলোকে <span class="text-amber-300">জীবন গড়ি</span>
+              </h2>
+              <p class="text-base sm:text-lg text-emerald-50/90 leading-relaxed max-w-2xl">
+                মানবতার সেবায় ঐক্যবদ্ধ যুব সমাজ। পবিত্র কুরআন ও সহীহ সুন্নাহর আদর্শে একটি নৈতিক, শিক্ষিত এবং কল্যাণমুখী সমাজ গঠনে আমরা নিরলসভাবে কাজ করে যাচ্ছি।
+              </p>
+              <div class="flex flex-wrap gap-3 pt-2">
+                <button onclick="switchTab('members'); openMemberForm();" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-goldAccent to-amber-500 hover:from-amber-600 hover:to-goldAccent text-white font-bold shadow-lg hover:shadow-xl transition flex items-center gap-2 cursor-pointer">
+                  <i class="fa-solid fa-user-plus"></i> সদস্য হন
+                </button>
+                <button onclick="switchTab('finance'); scrollToDonation();" class="px-6 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white font-bold transition flex items-center gap-2 cursor-pointer">
+                  <i class="fa-solid fa-hand-holding-heart"></i> দান করুন
+                </button>
+                <button onclick="switchTab('about')" class="px-6 py-3.5 rounded-xl bg-transparent hover:bg-white/10 text-emerald-100 font-semibold transition flex items-center gap-2 cursor-pointer">
+                  বিস্তারিত জানুন <i class="fa-solid fa-arrow-right text-xs"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Hero Emblem Card -->
+            <div class="lg:col-span-5 flex justify-center">
+              <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-8 text-center max-w-sm w-full shadow-2xl">
+                <div id="hero-logo-container" class="w-32 h-32 mx-auto rounded-full bg-white p-2 shadow-xl border-4 border-amber-400/80 flex items-center justify-center overflow-hidden mb-5">
+                  <!-- Default SVG Emblem inserted by JS -->
+                </div>
+                <h3 class="text-xl font-bold text-white" id="hero-org-name">বাংলাদেশ আহলেহাদীস যুবসংঘ</h3>
+                <p class="text-amber-300 text-sm font-medium mt-1">স্থাপিত: ঐক্য, দাওয়াহ ও সেবা</p>
+                <div class="mt-5 pt-4 border-t border-white/20 grid grid-cols-2 gap-3 text-left">
+                  <div class="bg-black/20 rounded-xl p-3">
+                    <p class="text-xs text-emerald-200">মূলনীতি</p>
+                    <p class="text-sm font-semibold text-white">কুরআন ও সুন্নাহ</p>
+                  </div>
+                  <div class="bg-black/20 rounded-xl p-3">
+                    <p class="text-xs text-emerald-200">লক্ষ্য</p>
+                    <p class="text-sm font-semibold text-white">মানবতার সেবা</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats Bar -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl p-5 shadow-md border border-slate-100 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emeraldDeep flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-users"></i>
+            </div>
+            <div>
+              <p class="text-xs sm:text-sm text-slate-500 font-medium">মোট সদস্য</p>
+              <p id="stat-members" class="text-2xl font-bold text-emeraldDeep">০</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-md border border-slate-100 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-amber-100 text-goldAccent flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-sitemap"></i>
+            </div>
+            <div>
+              <p class="text-xs sm:text-sm text-slate-500 font-medium">শাখা কমিটি</p>
+              <p id="stat-branches" class="text-2xl font-bold text-emeraldDeep">১২</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-md border border-slate-100 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-calendar-check"></i>
+            </div>
+            <div>
+              <p class="text-xs sm:text-sm text-slate-500 font-medium">চলমান/আসন্ন ইভেন্ট</p>
+              <p id="stat-events" class="text-2xl font-bold text-emeraldDeep">০</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-md border border-slate-100 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emeraldDeep flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-vault"></i>
+            </div>
+            <div>
+              <p class="text-xs sm:text-sm text-slate-500 font-medium">বর্তমান তহবিল</p>
+              <p id="stat-fund" class="text-2xl font-bold text-emeraldDeep">৳ ০</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Notices & Upcoming Events -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="grid lg:grid-cols-12 gap-8">
+          <!-- Recent Notices -->
+          <div class="lg:col-span-5">
+            <div class="flex items-center justify-between mb-5">
+              <h3 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                <i class="fa-solid fa-bullhorn text-goldAccent"></i> সাম্প্রতিক নোটিশ বোর্ড
+              </h3>
+              <button onclick="switchTab('notices')" class="text-sm font-semibold text-emeraldMid hover:text-emeraldDeep cursor-pointer">সব দেখুন →</button>
+            </div>
+            <div id="home-notices-list" class="space-y-3"></div>
+          </div>
+
+          <!-- Upcoming Events -->
+          <div class="lg:col-span-7">
+            <div class="flex items-center justify-between mb-5">
+              <h3 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                <i class="fa-solid fa-calendar-star text-emeraldMid"></i> আসন্ন কার্যক্রম ও ইভেন্ট
+              </h3>
+              <button onclick="switchTab('events')" class="text-sm font-semibold text-emeraldMid hover:text-emeraldDeep cursor-pointer">সব দেখুন →</button>
+            </div>
+            <div id="home-events-list" class="grid sm:grid-cols-2 gap-4"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mottos Banner -->
+      <div class="bg-emerald-50 border-y border-emerald-100 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid md:grid-cols-3 gap-6 text-center">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-emerald-100">
+              <div class="w-12 h-12 mx-auto rounded-full bg-emerald-100 text-emeraldDeep flex items-center justify-center text-xl mb-3">
+                <i class="fa-solid fa-book-quran"></i>
+              </div>
+              <h4 class="font-bold text-emeraldDeep text-lg">দাওয়াহ ও শিক্ষা</h4>
+              <p class="text-sm text-slate-600 mt-2">বিশুদ্ধ আকীদা ও সহীহ সুন্নাহর প্রচার এবং যুবসমাজকে কুরআন-হাদীসের জ্ঞানে সমৃদ্ধ করা।</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-emerald-100">
+              <div class="w-12 h-12 mx-auto rounded-full bg-amber-100 text-goldAccent flex items-center justify-center text-xl mb-3">
+                <i class="fa-solid fa-hands-holding-child"></i>
+              </div>
+              <h4 class="font-bold text-emeraldDeep text-lg">মানবতার সেবা</h4>
+              <p class="text-sm text-slate-600 mt-2">রক্তদান, শীতবস্ত্র বিতরণ, দুর্যোগে ত্রাণ সহায়তা ও অসহায় মানুষের পাশে দাঁড়ানো।</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-emerald-100">
+              <div class="w-12 h-12 mx-auto rounded-full bg-emerald-100 text-emeraldDeep flex items-center justify-center text-xl mb-3">
+                <i class="fa-solid fa-users-rays"></i>
+              </div>
+              <h4 class="font-bold text-emeraldDeep text-lg">ঐক্য ও ভ্রাতৃত্ব</h4>
+              <p class="text-sm text-slate-600 mt-2">সকল স্তরের যুবকদের মধ্যে ইসলামী ভ্রাতৃত্ববোধ, শৃঙ্খলা ও নৈতিক নেতৃত্ব গড়ে তোলা।</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT SECTION ===================== -->
+    <section id="tab-about" class="tab-section hidden fade-in py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="text-center max-w-3xl mx-auto">
+          <span class="text-goldAccent font-semibold text-sm tracking-wider uppercase">পরিচিতি ও আদর্শ</span>
+          <h2 class="text-3xl font-bold text-emeraldDeep mt-1">আমাদের সম্পর্কে</h2>
+          <p class="text-slate-600 mt-3 leading-relaxed">
+            <strong>বাংলাদেশ আহলেহাদীস যুবসংঘ</strong> একটি অরাজনৈতিক, দাওয়াতী, শিক্ষা ও সমাজসেবামূলক যুব সংগঠন। পবিত্র কুরআন ও সহীহ হাদীসের আলোকে ব্যক্তিগত, পারিবারিক ও সামাজিক জীবন গঠনই আমাদের মূল লক্ষ্য।
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+            <h3 class="text-xl font-bold text-emeraldDeep flex items-center gap-2 mb-4">
+              <i class="fa-solid fa-bullseye text-goldAccent"></i> লক্ষ্য ও উদ্দেশ্য
+            </h3>
+            <ul class="space-y-3 text-slate-700 text-sm sm:text-base">
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check-circle text-emeraldMid mt-1"></i><span>যুবসমাজকে শিরক, বিদ‘আত ও সকল অনৈতিকতা থেকে মুক্ত করে তাওহীদ ও সুন্নাহর পথে আহ্বান করা।</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check-circle text-emeraldMid mt-1"></i><span>মসজিদ ও শিক্ষা প্রতিষ্ঠানভিত্তিক কুরআন-হাদীস চর্চা ও পাঠাগার কার্যক্রম পরিচালনা।</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check-circle text-emeraldMid mt-1"></i><span>স্বেচ্ছায় রক্তদান, ত্রাণ বিতরণ, চিকিৎসা ক্যাম্প ও দরিদ্র শিক্ষার্থীদের সহায়তা প্রদান।</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check-circle text-emeraldMid mt-1"></i><span>সৎ, যোগ্য ও দেশপ্রেমিক আদর্শ নাগরিক ও নেতৃত্ব তৈরি করা।</span></li>
+            </ul>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+            <h3 class="text-xl font-bold text-emeraldDeep flex items-center gap-2 mb-4">
+              <i class="fa-solid fa-compass text-goldAccent"></i> আমাদের মূলনীতি
+            </h3>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-100">
+                <h4 class="font-bold text-emeraldDeep">১. কুরআন ও সহীহ সুন্নাহ</h4>
+                <p class="text-xs text-slate-600 mt-1">সকল ক্ষেত্রে ওহী ভিত্তিক চূড়ান্ত প্রমাণ অনুসরণ।</p>
+              </div>
+              <div class="p-4 rounded-xl bg-amber-50 border border-amber-100">
+                <h4 class="font-bold text-amber-800">২. স্বচ্ছতা ও জবাবদিহিতা</h4>
+                <p class="text-xs text-slate-600 mt-1">আর্থিক ও সাংগঠনিক সকল কাজে পূর্ণ স্বচ্ছতা।</p>
+              </div>
+              <div class="p-4 rounded-xl bg-amber-50 border border-amber-100">
+                <h4 class="font-bold text-amber-800">৩. শৃঙ্খলা ও আনুগত্য</h4>
+                <p class="text-xs text-slate-600 mt-1">ইসলামী আদর্শে পরিচালিত সুসংগঠিত কার্যক্রম।</p>
+              </div>
+              <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-100">
+                <h4 class="font-bold text-emeraldDeep">৪. নিঃস্বার্থ মানবসেবা</h4>
+                <p class="text-xs text-slate-600 mt-1">আল্লাহর সন্তুষ্টির উদ্দেশ্যে মানুষের কল্যাণ।</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Central Leadership -->
+        <div>
+          <h3 class="text-2xl font-bold text-emeraldDeep mb-6 text-center">কেন্দ্রীয় নেতৃত্ব পরিচিতি</h3>
+          <div id="about-leadership-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== MEMBERS & COMMITTEE SECTION ===================== -->
+    <section id="tab-members" class="tab-section hidden fade-in py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-3xl font-bold text-emeraldDeep">সদস্য ও কমিটি ব্যবস্থাপনা</h2>
+            <p class="text-slate-600 text-sm mt-1">কেন্দ্রীয় ও শাখা কমিটির দায়িত্বশীল এবং সকল সদস্যের তালিকা</p>
+          </div>
+          <button onclick="openMemberForm()" class="px-5 py-2.5 rounded-xl bg-emeraldDeep hover:bg-emeraldMid text-white font-semibold shadow-sm transition flex items-center gap-2 cursor-pointer self-start">
+            <i class="fa-solid fa-user-plus"></i> নতুন সদস্য নিবন্ধন
+          </button>
+        </div>
+
+        <!-- Member Registration Form (Collapsible) -->
+        <div id="member-form-card" class="hidden bg-white rounded-2xl p-6 shadow-md border border-emerald-200">
+          <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+            <h3 class="text-lg font-bold text-emeraldDeep flex items-center gap-2">
+              <i class="fa-solid fa-id-card text-goldAccent"></i> নতুন সদস্য নিবন্ধন ফর্ম
+            </h3>
+            <button onclick="closeMemberForm()" class="text-slate-400 hover:text-red-500 cursor-pointer"><i class="fa-solid fa-xmark text-xl"></i></button>
+          </div>
+          <form onsubmit="handleAddMember(event)" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">পূর্ণ নাম *</label>
+              <input type="text" id="mem-name" required placeholder="যেমন: মো. আব্দুল্লাহ আল মামুন" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emeraldMid focus:outline-none text-sm" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">পদবী / ধরন *</label>
+              <select id="mem-role" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emeraldMid focus:outline-none text-sm bg-white">
+                <option value="সাধারণ সদস্য">সাধারণ সদস্য</option>
+                <option value="সক্রিয় সদস্য">সক্রিয় সদস্য</option>
+                <option value="সভাপতি">সভাপতি</option>
+                <option value="সাধারণ সম্পাদক">সাধারণ সম্পাদক</option>
+                <option value="অর্থ সম্পাদক">অর্থ সম্পাদক</option>
+                <option value="প্রচার সম্পাদক">প্রচার সম্পাদক</option>
+                <option value="সমাজকল্যাণ সম্পাদক">সমাজকল্যাণ সম্পাদক</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">শাখা / জেলা *</label>
+              <input type="text" id="mem-branch" required placeholder="যেমন: ফুলবাড়িয়া, ময়মনসিংহ" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emeraldMid focus:outline-none text-sm" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">মোবাইল নম্বর *</label>
+              <input type="tel" id="mem-phone" required placeholder="017XXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emeraldMid focus:outline-none text-sm" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">রক্তের গ্রুপ</label>
+              <select id="mem-blood" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emeraldMid focus:outline-none text-sm bg-white">
+                <option value="O+">O+</option>
+                <option value="A+">A+</option>
+                <option value="B+">B+</option>
+                <option value="AB+">AB+</option>
+                <option value="O-">O-</option>
+                <option value="A-">A-</option>
+                <option value="B-">B-</option>
+                <option value="AB-">AB-</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">কমিটির ধরন</label>
+              <select id="mem-committee" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emeraldMid focus:outline-none text-sm bg-white">
+                <option value="সাধারণ">সাধারণ সদস্য</option>
+                <option value="কেন্দ্রীয়">কেন্দ্রীয় কমিটি</option>
+                <option value="শাখা">শাখা কমিটি</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2 lg:col-span-3 flex justify-end gap-2 pt-2">
+              <button type="button" onclick="closeMemberForm()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm cursor-pointer">বাতিল</button>
+              <button type="submit" class="px-6 py-2.5 rounded-xl bg-emeraldDeep hover:bg-emeraldMid text-white font-semibold text-sm shadow cursor-pointer">সদস্য সংরক্ষণ করুন</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400"></i>
+            <input type="text" id="member-search" oninput="renderMembers()" placeholder="নাম, শাখা বা মোবাইল দিয়ে খুঁজুন..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emeraldMid focus:outline-none text-sm" />
+          </div>
+          <select id="member-filter" onchange="renderMembers()" class="px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emeraldMid focus:outline-none text-sm bg-white">
+            <option value="all">সকল সদস্য</option>
+            <option value="কেন্দ্রীয়">কেন্দ্রীয় কমিটি</option>
+            <option value="শাখা">শাখা কমিটি</option>
+            <option value="সাধারণ">সাধারণ সদস্য</option>
+          </select>
+        </div>
+
+        <!-- Members Directory Table -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-emerald-50 text-emeraldDeep text-xs sm:text-sm uppercase border-b border-emerald-100">
+                  <th class="p-4 font-bold">সদস্যের নাম</th>
+                  <th class="p-4 font-bold">পদবী</th>
+                  <th class="p-4 font-bold">শাখা / জেলা</th>
+                  <th class="p-4 font-bold">মোবাইল</th>
+                  <th class="p-4 font-bold text-center">রক্তের গ্রুপ</th>
+                  <th class="p-4 font-bold admin-only hidden text-right">অ্যাকশন</th>
+                </tr>
+              </thead>
+              <tbody id="members-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FINANCE & DONATION SECTION ===================== -->
+    <section id="tab-finance" class="tab-section hidden fade-in py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div>
+          <h2 class="text-3xl font-bold text-emeraldDeep">আর্থিক হিসাব ও দান/পেমেন্ট</h2>
+          <p class="text-slate-600 text-sm mt-1">সংগঠনের আয়-ব্যয়ের স্বচ্ছ হিসাব এবং অনলাইন দান/চাঁদা প্রদানের ব্যবস্থা</p>
+        </div>
+
+        <!-- Financial Summary Cards -->
+        <div class="grid sm:grid-cols-3 gap-5">
+          <div class="bg-gradient-to-br from-emeraldDeep to-emeraldMid text-white rounded-2xl p-6 shadow-md">
+            <p class="text-emerald-100 text-sm font-medium flex items-center gap-2"><i class="fa-solid fa-arrow-trend-up"></i> মোট আয় (জমা)</p>
+            <p id="fin-total-income" class="text-3xl font-bold mt-2">৳ ০</p>
+          </div>
+          <div class="bg-gradient-to-br from-rose-600 to-rose-700 text-white rounded-2xl p-6 shadow-md">
+            <p class="text-rose-100 text-sm font-medium flex items-center gap-2"><i class="fa-solid fa-arrow-trend-down"></i> মোট ব্যয় (খরচ)</p>
+            <p id="fin-total-expense" class="text-3xl font-bold mt-2">৳ ০</p>
+          </div>
+          <div class="bg-gradient-to-br from-goldAccent to-amber-500 text-white rounded-2xl p-6 shadow-md">
+            <p class="text-amber-100 text-sm font-medium flex items-center gap-2"><i class="fa-solid fa-sack-dollar"></i> বর্তমান নিট তহবিল</p>
+            <p id="fin-balance" class="text-3xl font-bold mt-2">৳ ০</p>
+          </div>
+        </div>
+
+        <!-- Income/Expense Entry Form (Admin Only) + Ledger Table -->
+        <div class="grid lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-12 space-y-5">
+            <div id="admin-finance-entry" class="admin-only hidden bg-white rounded-2xl p-6 shadow-sm border border-emerald-200">
+              <h3 class="text-lg font-bold text-emeraldDeep mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-file-invoice-dollar text-goldAccent"></i> নতুন আয়/ব্যয় এন্ট্রি (অ্যাডমিন)
+              </h3>
+              <form onsubmit="handleAddTransaction(event)" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+                <div>
+                  <label class="block text-xs font-medium text-slate-600 mb-1">ধরন</label>
+                  <select id="tx-type" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                    <option value="income">আয় (জমা)</option>
+                    <option value="expense">ব্যয় (খরচ)</option>
+                  </select>
+                </div>
+                <div class="lg:col-span-2">
+                  <label class="block text-xs font-medium text-slate-600 mb-1">বিবরণ / খাত *</label>
+                  <input type="text" id="tx-title" required placeholder="যেমন: মাসিক সদস্য চাঁদা / শীতবস্ত্র ক্রয়" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-600 mb-1">পরিমাণ (টাকা) *</label>
+                  <input type="number" id="tx-amount" min="1" required placeholder="5000" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm" />
+                </div>
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-emeraldDeep hover:bg-emeraldMid text-white font-semibold text-sm cursor-pointer">
+                  + হিসাব যুক্ত করুন
+                </button>
+              </form>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+              <div class="p-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                <h3 class="font-bold text-slate-800">সাম্প্রতিক আয়-ব্যয়ের তালিকা</h3>
+                <span class="text-xs text-slate-500">সর্বশেষ এন্ট্রি সবার উপরে</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-emerald-50/70 text-emeraldDeep text-xs uppercase border-b border-emerald-100">
+                      <th class="p-3.5 font-bold">তারিখ</th>
+                      <th class="p-3.5 font-bold">বিবরণ</th>
+                      <th class="p-3.5 font-bold">মাধ্যম</th>
+                      <th class="p-3.5 font-bold">ধরন</th>
+                      <th class="p-3.5 font-bold text-right">পরিমাণ</th>
+                      <th class="p-3.5 font-bold admin-only hidden text-right">অ্যাকশন</th>
+                    </tr>
+                  </thead>
+                  <tbody id="finance-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Donation / Payment Section -->
+        <div id="donation-section" class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-amber-200">
+          <div class="grid lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-5 space-y-4">
+              <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">সাদাকায়ে জারিয়া ও মানবিক তহবিল</span>
+              <h3 class="text-2xl font-bold text-emeraldDeep">দান ও মাসিক চাঁদা প্রদান</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                আপনার সামর্থ্য অনুযায়ী সংগঠনের দাওয়াতী ও মানবসেবামূলক কার্যক্রমে অংশ নিন। নিচের যেকোনো মাধ্যমে দান পাঠিয়ে ফর্মটি পূরণ করলে তাৎক্ষণিক ডিজিটাল রসিদ পাবেন এবং এটি স্বয়ংক্রিয়ভাবে তহবিলে যুক্ত হবে।
+              </p>
+              <div class="space-y-2.5 pt-2">
+                <div class="p-3.5 rounded-xl bg-pink-50 border border-pink-200 flex items-center justify-between">
+                  <span class="font-bold text-pink-700">বিকাশ (পার্সোনাল/মার্চেন্ট)</span>
+                  <span class="font-mono font-semibold text-slate-800">01712-000001</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-between">
+                  <span class="font-bold text-orange-700">নগদ (পার্সোনাল)</span>
+                  <span class="font-mono font-semibold text-slate-800">01712-000002</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-purple-50 border border-purple-200 flex items-center justify-between">
+                  <span class="font-bold text-purple-700">রকেট (পার্সোনাল)</span>
+                  <span class="font-mono font-semibold text-slate-800">01712-000003-8</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between">
+                  <span class="font-bold text-emeraldDeep">ইসলামী ব্যাংক বাংলাদেশ</span>
+                  <span class="font-mono text-xs sm:text-sm font-semibold text-slate-800">A/C: 2050-123-0045678</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 bg-slate-50 rounded-2xl p-6 border border-slate-200">
+              <h4 class="font-bold text-slate-800 mb-4">দান / পেমেন্ট নিশ্চিতকরণ ফর্ম (ডেমো)</h4>
+              <form onsubmit="handleDonationSubmit(event)" class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-medium text-slate-700 mb-1">দাতার নাম *</label>
+                  <input type="text" id="don-name" required placeholder="আপনার নাম লিখুন" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-700 mb-1">মোবাইল নম্বর *</label>
+                  <input type="tel" id="don-phone" required placeholder="017XXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-700 mb-1">দানের খাত</label>
+                  <select id="don-purpose" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm">
+                    <option value="সাধারণ তহবিল">সাধারণ তহবিল</option>
+                    <option value="মাসিক চাঁদা">মাসিক চাঁদা</option>
+                    <option value="দাওয়াহ ও বই বিতরণ">দাওয়াহ ও বই বিতরণ</option>
+                    <option value="মানবিক ও ত্রাণ তহবিল">মানবিক ও ত্রাণ তহবিল</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-700 mb-1">পেমেন্ট মাধ্যম</label>
+                  <select id="don-method" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm">
+                    <option value="বিকাশ">বিকাশ</option>
+                    <option value="নগদ">নগদ</option>
+                    <option value="রকেট">রকেট</option>
+                    <option value="ব্যাংক">ব্যাংক ট্রান্সফার</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-700 mb-1">পরিমাণ (টাকা) *</label>
+                  <input type="number" id="don-amount" min="10" required placeholder="500" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-700 mb-1">ট্রানজেকশন আইডি (ঐচ্ছিক)</label>
+                  <input type="text" id="don-trx" placeholder="যেমন: 9A7B6C5D" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm" />
+                </div>
+                <div class="sm:col-span-2 pt-2">
+                  <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-goldAccent to-amber-500 hover:from-amber-600 hover:to-goldAccent text-white font-bold shadow-md transition cursor-pointer">
+                    <i class="fa-solid fa-check-double mr-1"></i> দান নিশ্চিত করুন ও রসিদ গ্রহণ করুন
+                  </button>
+                </div>
+              </form>
+
+              <!-- Digital Receipt Preview -->
+              <div id="donation-receipt" class="hidden mt-5 p-5 rounded-xl bg-white border-2 border-dashed border-emeraldMid text-sm">
+                <div class="flex items-center justify-between border-b border-slate-200 pb-2 mb-3">
+                  <span class="font-bold text-emeraldDeep flex items-center gap-1.5"><i class="fa-solid fa-receipt"></i> ডিজিটাল দান রসিদ</span>
+                  <span id="receipt-id" class="font-mono text-xs bg-emerald-50 text-emeraldDeep px-2 py-0.5 rounded"></span>
+                </div>
+                <div id="receipt-body" class="space-y-1 text-slate-700"></div>
+                <p class="mt-3 text-xs text-emeraldMid font-medium">জাযাকাল্লাহু খাইরান! আপনার দান সফলভাবে তহবিলে যুক্ত হয়েছে।</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== EVENTS SECTION ===================== -->
+    <section id="tab-events" class="tab-section hidden fade-in py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-3xl font-bold text-emeraldDeep">কার্যক্রম ও ইভেন্টসমূহ</h2>
+            <p class="text-slate-600 text-sm mt-1">আসন্ন আলোচনা সভা, রক্তদান কর্মসূচি, ত্রাণ বিতরণ ও যুব সম্মেলন</p>
+          </div>
+        </div>
+
+        <!-- Add Event Form (Admin Only) -->
+        <div class="admin-only hidden bg-white rounded-2xl p-6 shadow-sm border border-emerald-200">
+          <h3 class="text-lg font-bold text-emeraldDeep mb-4"><i class="fa-solid fa-calendar-plus text-goldAccent mr-2"></i> নতুন ইভেন্ট যোগ করুন (অ্যাডমিন)</h3>
+          <form onsubmit="handleAddEvent(event)" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
+            <div class="lg:col-span-2">
+              <label class="block text-xs font-medium text-slate-600 mb-1">ইভেন্টের শিরোনাম *</label>
+              <input type="text" id="ev-title" required placeholder="যেমন: বার্ষিক যুব সম্মেলন ২০২৭" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">তারিখ *</label>
+              <input type="date" id="ev-date" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">স্থান *</label>
+              <input type="text" id="ev-location" required placeholder="কেন্দ্রীয় মিলনায়তন" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div class="sm:col-span-2 lg:col-span-3">
+              <label class="block text-xs font-medium text-slate-600 mb-1">সংক্ষিপ্ত বিবরণ</label>
+              <input type="text" id="ev-desc" placeholder="ইভেন্টের বিস্তারিত তথ্য..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-emeraldDeep hover:bg-emeraldMid text-white font-semibold text-sm cursor-pointer">
+              + ইভেন্ট প্রকাশ করুন
+            </button>
+          </form>
+        </div>
+
+        <!-- Events Grid -->
+        <div id="events-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ===================== NOTICES & GALLERY SECTION ===================== -->
+    <section id="tab-notices" class="tab-section hidden fade-in py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <!-- Notices Board -->
+        <div>
+          <h2 class="text-3xl font-bold text-emeraldDeep mb-2">নোটিশ বোর্ড</h2>
+          <p class="text-slate-600 text-sm mb-6">সংগঠনের সকল গুরুত্বপূর্ণ ঘোষণা ও বিজ্ঞপ্তি</p>
+
+          <!-- Add Notice Form (Admin Only) -->
+          <div class="admin-only hidden bg-white rounded-2xl p-6 shadow-sm border border-emerald-200 mb-6">
+            <h3 class="text-lg font-bold text-emeraldDeep mb-4"><i class="fa-solid fa-bullhorn text-goldAccent mr-2"></i> নতুন নোটিশ প্রকাশ করুন (অ্যাডমিন)</h3>
+            <form onsubmit="handleAddNotice(event)" class="grid sm:grid-cols-12 gap-3 items-end">
+              <div class="sm:col-span-4">
+                <label class="block text-xs font-medium text-slate-600 mb-1">নোটিশের শিরোনাম *</label>
+                <input type="text" id="not-title" required placeholder="জরুরী সভা প্রসঙ্গে" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm" />
+              </div>
+              <div class="sm:col-span-6">
+                <label class="block text-xs font-medium text-slate-600 mb-1">বিস্তারিত *</label>
+                <input type="text" id="not-body" required placeholder="আগামী শুক্রবার বাদ আসর..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm" />
+              </div>
+              <div class="sm:col-span-2">
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-emeraldDeep hover:bg-emeraldMid text-white font-semibold text-sm cursor-pointer">প্রকাশ করুন</button>
+              </div>
+            </form>
+          </div>
+
+          <div id="notices-full-list" class="grid md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- Photo Gallery -->
+        <div>
+          <h2 class="text-3xl font-bold text-emeraldDeep mb-2">কার্যক্রমের গ্যালারি</h2>
+          <p class="text-slate-600 text-sm mb-6">আমাদের বিভিন্ন সামাজিক, শিক্ষা ও দাওয়াতী কার্যক্রমের স্থিরচিত্র</p>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 group">
+              <div class="h-48 bg-emerald-900 overflow-hidden">
+                <img src="https://placehold.co/600x400/065f46/fbbf24?text=স্বেচ্ছায়+রক্তদান+কর্মসূচি" alt="রক্তদান কর্মসূচি" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              </div>
+              <div class="p-4">
+                <h4 class="font-bold text-emeraldDeep">স্বেচ্ছায় রক্তদান কর্মসূচি</h4>
+                <p class="text-xs text-slate-500 mt-1">বিনামূল্যে রক্তের গ্রুপ নির্ণয় ও রক্ত সংগ্রহ ক্যাম্পেইন।</p>
+              </div>
+            </div>
+            <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 group">
+              <div class="h-48 bg-emerald-800 overflow-hidden">
+                <img src="https://placehold.co/600x400/047857/ffffff?text=শীতবস্ত্র+ও+ত্রাণ+বিতরণ" alt="শীতবস্ত্র বিতরণ" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              </div>
+              <div class="p-4">
+                <h4 class="font-bold text-emeraldDeep">শীতবস্ত্র ও ত্রাণ বিতরণ</h4>
+                <p class="text-xs text-slate-500 mt-1">অসহায় ও শীতার্ত মানুষের মাঝে কম্বল ও খাদ্যসামগ্রী বিতরণ।</p>
+              </div>
+            </div>
+            <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 group">
+              <div class="h-48 bg-amber-700 overflow-hidden">
+                <img src="https://placehold.co/600x400/b45309/ffffff?text=বার্ষিক+যুব+সম্মেলন" alt="যুব সম্মেলন" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              </div>
+              <div class="p-4">
+                <h4 class="font-bold text-emeraldDeep">বার্ষিক যুব সম্মেলন</h4>
+                <p class="text-xs text-slate-500 mt-1">কুরআন ও সুন্নাহ ভিত্তিক আদর্শ যুবসমাজ গঠনে আলোচনা সভা।</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ADMIN & SETTINGS SECTION ===================== -->
+    <section id="tab-admin" class="tab-section hidden fade-in py-12">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div>
+          <h2 class="text-3xl font-bold text-emeraldDeep">অ্যাডমিন প্যানেল ও সেটিংস</h2>
+          <p class="text-slate-600 text-sm mt-1">লোগো পরিবর্তন, সংগঠনের তথ্য আপডেট এবং ডেটা ব্যাকআপ/রিসেট পরিচালনা করুন</p>
+        </div>
+
+        <!-- Logo Upload Card (Facebook Logo Replacement) -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+          <h3 class="text-lg font-bold text-emeraldDeep mb-1 flex items-center gap-2">
+            <i class="fa-solid fa-image text-goldAccent"></i> সংগঠনের লোগো পরিবর্তন (Facebook লোগো আপলোড)
+          </h3>
+          <p class="text-sm text-slate-500 mb-5">
+            আপনার ডিভাইসে Facebook পেজ থেকে ডাউনলোড করা বাংলাদেশ আহলেহাদীস যুবসংঘ-এর অফিসিয়াল লোগোটি এখানে আপলোড করুন। এটি সাথে সাথে পুরো ওয়েবসাইটে সেট হয়ে যাবে এবং ব্রাউজারে সেভ থাকবে।
+          </p>
+          <div class="flex flex-col sm:flex-row items-center gap-6">
+            <div id="admin-logo-preview" class="w-24 h-24 rounded-full bg-emerald-50 border-2 border-goldAccent flex items-center justify-center overflow-hidden shrink-0"></div>
+            <div class="space-y-3 flex-1 w-full">
+              <input type="file" id="logo-file-input" accept="image/*" onchange="handleLogoUpload(event)" class="block w-full text-sm text-slate-600 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-emeraldDeep file:text-white hover:file:bg-emeraldMid cursor-pointer" />
+              <div class="flex gap-2">
+                <button onclick="resetLogoToDefault()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer">
+                  ডিফল্ট লোগোতে ফিরুন
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Organization Info Edit -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+          <h3 class="text-lg font-bold text-emeraldDeep mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-pen-to-square text-goldAccent"></i> সংগঠনের তথ্য পরিবর্তন
+          </h3>
+          <form onsubmit="handleSaveSettings(event)" class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">সংগঠনের নাম</label>
+              <input type="text" id="set-org-name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">স্লোগান / ট্যাগলাইন</label>
+              <input type="text" id="set-org-tagline" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">যোগাযোগের নম্বর</label>
+              <input type="text" id="set-org-phone" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">অফিস ঠিকানা</label>
+              <input type="text" id="set-org-address" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div class="sm:col-span-2 flex justify-end">
+              <button type="submit" class="px-6 py-2.5 rounded-xl bg-emeraldDeep hover:bg-emeraldMid text-white font-semibold text-sm cursor-pointer">তথ্য সংরক্ষণ করুন</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Data Management -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h3 class="text-lg font-bold text-slate-800">ডেটা ব্যাকআপ ও রিসেট</h3>
+            <p class="text-xs text-slate-500 mt-1">সকল সদস্য, হিসাব ও ইভেন্টের ডেটা JSON আকারে ডাউনলোড অথবা রিসেট করুন।</p>
+          </div>
+          <div class="flex gap-3">
+            <button onclick="exportData()" class="px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emeraldDeep font-semibold text-sm cursor-pointer">
+              <i class="fa-solid fa-download mr-1"></i> এক্সপোর্ট
+            </button>
+            <button onclick="resetAllData()" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold text-sm cursor-pointer">
+              <i class="fa-solid fa-rotate-left mr-1"></i> সব রিসেট
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-emeraldDeep text-emerald-50 mt-16 border-t-4 border-goldAccent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid md:grid-cols-3 gap-8">
+        <div>
+          <div class="flex items-center gap-3 mb-3">
+            <div id="footer-logo-container" class="w-11 h-11 rounded-full bg-white p-1 flex items-center justify-center overflow-hidden"></div>
+            <h4 class="font-bold text-lg text-white" id="footer-org-name">বাংলাদেশ আহলেহাদীস যুবসংঘ</h4>
+          </div>
+          <p class="text-sm text-emerald-100/80 leading-relaxed">
+            কুরআন ও হাদীসের আলোকে জীবন গড়ি—মানবতার সেবায় ঐক্যবদ্ধ যুব সমাজ।
+          </p>
+        </div>
+        <div>
+          <h4 class="font-bold text-amber-300 mb-3">দ্রুত লিংক</h4>
+          <ul class="space-y-2 text-sm text-emerald-100/90">
+            <li><button onclick="switchTab('about')" class="hover:text-amber-300 transition cursor-pointer">আমাদের সম্পর্কে</button></li>
+            <li><button onclick="switchTab('members')" class="hover:text-amber-300 transition cursor-pointer">সদস্য ও কমিটি</button></li>
+            <li><button onclick="switchTab('finance')" class="hover:text-amber-300 transition cursor-pointer">আর্থিক হিসাব ও দান</button></li>
+            <li><button onclick="switchTab('events')" class="hover:text-amber-300 transition cursor-pointer">কার্যক্রম ও ইভেন্ট</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-amber-300 mb-3">যোগাযোগ</h4>
+          <p class="text-sm text-emerald-100/90 flex items-center gap-2 mb-2">
+            <i class="fa-solid fa-location-dot text-goldSoft"></i>
+            <span id="footer-address">ঢাকা, বাংলাদেশ</span>
+          </p>
+          <p class="text-sm text-emerald-100/90 flex items-center gap-2 mb-4">
+            <i class="fa-solid fa-phone text-goldSoft"></i>
+            <span id="footer-phone">+৮৮০ ১৭১২-০০০০০০</span>
+          </p>
+          <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-blue-600 text-white text-sm font-medium transition">
+            <i class="fa-brands fa-facebook"></i> আমাদের ফেসবুক পেজ
+          </a>
+        </div>
+      </div>
+      <div class="border-t border-emerald-700/70 mt-10 pt-6 text-center text-xs text-emerald-200/80">
+        © ২০২৬ <span id="copyright-name">বাংলাদেশ আহলেহাদীস যুবসংঘ</span>। সর্বস্বত্ব সংরক্ষিত।
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== JAVASCRIPT APPLICATION ===================== -->
+  <script>
+    // Default Dignified SVG Emblem Logo (Islamic shield + Crescent + Open Book/Quran motif)
+    const DEFAULT_LOGO_SVG = `
+      <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#065f46;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#047857;stop-opacity:1" />
+          </linearGradient>
+          <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#fbbf24;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#d97706;stop-opacity:1" />
+          </linearGradient>
+        </defs>
+        <circle cx="60" cy="60" r="56" fill="url(#bgGrad)" stroke="url(#goldGrad)" stroke-width="5"/>
+        <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <!-- Crescent & Star -->
+        <path d="M60 22 A16 16 0 1 0 74 44 A13 13 0 1 1 60 22 Z" fill="url(#goldGrad)"/>
+        <polygon points="72,26 73.8,31 79,31 74.8,34 76.4,39 72,36 67.6,39 69.2,34 65,31 70.2,31" fill="#fef3c7"/>
+        <!-- Open Quran / Book -->
+        <path d="M30 62 Q45 55 60 66 Q75 55 90 62 L86 82 Q73 76 60 86 Q47 76 34 82 Z" fill="#ffffff" stroke="url(#goldGrad)" stroke-width="2"/>
+        <line x1="60" y1="66" x2="60" y2="86" stroke="#065f46" stroke-width="2"/>
+        <!-- Bottom Accent -->
+        <rect x="42" y="92" width="36" height="4" rx="2" fill="url(#goldGrad)"/>
+      </svg>
+    `;
+
+    // Initial Sample Data
+    const DEFAULT_STATE = {
+      isAdmin: false,
+      settings: {
+        name: 'বাংলাদেশ আহলেহাদীস যুবসংঘ',
+        tagline: 'সত্য ও সুন্দরের পথে আমাদের যাত্রা',
+        phone: '+৮৮০ ১৭১২-০০০০০০',
+        address: 'ঢাকা, বাংলাদেশ',
+        branches: 12,
+        customLogo: null
+      },
+      members: [
+        { id: 1, name: 'মাওলানা মো. আব্দুর রহমান', role: 'সভাপতি', branch: 'কেন্দ্রীয় কার্যালয়, ঢাকা', phone: '01711-112233', blood: 'O+', committee: 'কেন্দ্রীয়' },
+        { id: 2, name: 'হাফেজ মো. তারিকুল ইসলাম', role: 'সাধারণ সম্পাদক', branch: 'কেন্দ্রীয় কার্যালয়, ঢাকা', phone: '01812-334455', blood: 'A+', committee: 'কেন্দ্রীয়' },
+        { id: 3, name: 'মো. রফিকুল ইসলাম', role: 'অর্থ সম্পাদক', branch: 'কেন্দ্রীয় কার্যালয়, ঢাকা', phone: '01911-556677', blood: 'B+', committee: 'কেন্দ্রীয়' },
+        { id: 4, name: 'মো. সাদিকুল আলম', role: 'প্রচার সম্পাদক', branch: 'ফুলবাড়িয়া, ময়মনসিংহ', phone: '01715-778899', blood: 'AB+', committee: 'শাখা' },
+        { id: 5, name: 'মো. মাহমুদুল হাসান', role: 'সক্রিয় সদস্য', branch: 'রাজশাহী মহানগর', phone: '01611-223344', blood: 'O+', committee: 'সাধারণ' }
+      ],
+      transactions: [
+        { id: 101, date: '2026-12-20', title: 'মাসিক সদস্য চাঁদা সংগ্রহ', method: 'বিকাশ', type: 'income', amount: 25000 },
+        { id: 102, date: '2026-12-22', title: 'শীতবস্ত্র ও কম্বল বিতরণ প্রকল্প', method: 'ব্যাংক', type: 'expense', amount: 14000 },
+        { id: 103, date: '2026-12-25', title: 'দাওয়াতী বই ও লিফলেট মুদ্রণ', method: 'নগদ', type: 'expense', amount: 4500 },
+        { id: 104, date: '2026-12-28', title: 'সাদাকায়ে জারিয়া বিশেষ অনুদান', method: 'ব্যাংক', type: 'income', amount: 30000 }
+      ],
+      events: [
+        { id: 201, title: 'স্বেচ্ছায় রক্তদান ও ফ্রি মেডিকেল ক্যাম্প', date: '2027-01-15', location: 'কেন্দ্রীয় শহীদ মিনার চত্বর', desc: 'সকাল ৯টা থেকে বিকাল ৪টা পর্যন্ত বিনামূল্যে রক্তের গ্রুপ নির্ণয় ও চিকিৎসা সেবা।' },
+        { id: 202, title: 'কুরআন ও হাদীস আলোচনা সভা ও যুব সম্মেলন', date: '2027-02-05', location: 'জেলা পরিষদ মিলনায়তন', desc: 'আদর্শ যুবসমাজ গঠনে বিশিষ্ট ওলামায়ে কেরামদের দিকনির্দেশনামূলক আলোচনা।' },
+        { id: 203, title: 'শীতার্তদের মাঝে কম্বল বিতরণ কর্মসূচি', date: '2027-01-08', location: 'উত্তরাঞ্চল ও গ্রামীণ শাখাসমূহ', desc: 'অসহায় ও দুস্থ পরিবারের মাঝে শীতবস্ত্র ও খাদ্যসামগ্রী বিতরণ।' }
+      ],
+      notices: [
+        { id: 301, date: '2026-12-29', title: 'কেন্দ্রীয় কমিটির জরুরী বৈঠক', body: 'আগামী শুক্রবার বাদ আসর কেন্দ্রীয় কার্যালয়ে সকল দায়িত্বশীলদের উপস্থিত থাকার জন্য অনুরোধ করা হচ্ছে।' },
+        { id: 302, date: '2026-12-24', title: 'মাসিক চাঁদা ও তহবিল আপডেট', body: 'সকল শাখা কমিটিকে চলতি মাসের আয়-ব্যয়ের হিসাব আগামী ৫ তারিখের মধ্যে জমা দেওয়ার নির্দেশ দেওয়া হলো।' }
+      ]
+    };
+
+    const STORAGE_KEY = 'bay_org_website_state_v1';
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {
+        console.error('Error loading state:', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('ডেটা সেভ করতে সমস্যা হয়েছে (স্টোরেজ সীমা অতিক্রম হতে পারে)।', 'error');
+      }
+    }
+
+    // Format Bengali numbers / currency helper
+    function formatTaka(num) {
+      return '৳ ' + Number(num || 0).toLocaleString('bn-BD');
+    }
+
+    // Toast Notifications
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = type === 'error' ? 'bg-rose-700 text-white' : (type === 'info' ? 'bg-slate-800 text-white' : 'bg-emeraldDeep text-white');
+      const icon = type === 'error' ? 'fa-circle-exclamation' : (type === 'info' ? 'fa-circle-info' : 'fa-circle-check');
+      toast.className = `${colors} px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 text-sm font-medium pointer-events-auto fade-in`;
+      toast.innerHTML = `<i class="fa-solid ${icon} text-amber-300"></i><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // Logo Renderer
+    function renderLogos() {
+      const containers = ['header-logo-container', 'hero-logo-container', 'footer-logo-container', 'admin-logo-preview'];
+      containers.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (state.settings.customLogo) {
+          el.innerHTML = `<img src="${state.settings.customLogo}" alt="Logo" class="w-full h-full object-cover" />`;
+        } else {
+          el.innerHTML = DEFAULT_LOGO_SVG;
+        }
+      });
+    }
+
+    // Tab Navigation
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.className = 'nav-btn px-3 py-2 rounded-lg text-sm font-bold bg-emerald-100 text-emeraldDeep transition cursor-pointer';
+        } else {
+          btn.className = 'nav-btn px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-emerald-50 hover:text-emeraldDeep transition cursor-pointer';
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const icon = document.getElementById('mobile-menu-icon');
+      menu.classList.toggle('hidden');
+      icon.classList.toggle('fa-bars');
+      icon.classList.toggle('fa-xmark');
+    }
+
+    function scrollToDonation() {
+      setTimeout(() => {
+        const el = document.getElementById('donation-section');
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 150);
+    }
+
+    // Role Toggle (Public vs Admin View)
+    function toggleRoleView() {
+      state.isAdmin = !state.isAdmin;
+      saveState();
+      applyRoleView();
+      showToast(state.isAdmin ? 'অ্যাডমিন ভিউ চালু করা হয়েছে!' : 'পাবলিক ভিউ চালু করা হয়েছে।', 'info');
+    }
+
+    function applyRoleView() {
+      const label = document.getElementById('role-toggle-label');
+      label.textContent = state.isAdmin ? 'ভিউ: অ্যাডমিন (সক্রিয়)' : 'ভিউ: পাবলিক (অ্যাডমিন হতে ক্লিক করুন)';
+      document.querySelectorAll('.admin-only').forEach(el => {
+        el.classList.toggle('hidden', !state.isAdmin);
+      });
+    }
+
+    // Render Settings Text
+    function renderSettings() {
+      document.getElementById('header-org-name').textContent = state.settings.name;
+      document.getElementById('hero-org-name').textContent = state.settings.name;
+      document.getElementById('footer-org-name').textContent = state.settings.name;
+      document.getElementById('copyright-name').textContent = state.settings.name;
+      document.getElementById('header-org-tagline').textContent = state.settings.tagline;
+      document.getElementById('topbar-phone').textContent = state.settings.phone;
+      document.getElementById('footer-phone').textContent = state.settings.phone;
+      document.getElementById('footer-address').textContent = state.settings.address;
+
+      document.getElementById('set-org-name').value = state.settings.name;
+      document.getElementById('set-org-tagline').value = state.settings.tagline;
+      document.getElementById('set-org-phone').value = state.settings.phone;
+      document.getElementById('set-org-address').value = state.settings.address;
+    }
+
+    // Render Home Stats & Highlights
+    function renderDashboard() {
+      const income = state.transactions.filter(t => t.type === 'income').reduce((a, b) => a + Number(b.amount), 0);
+      const expense = state.transactions.filter(t => t.type === 'expense').reduce((a, b) => a + Number(b.amount), 0);
+      const balance = income - expense;
+
+      document.getElementById('stat-members').textContent = state.members.length.toLocaleString('bn-BD');
+      document.getElementById('stat-branches').textContent = Number(state.settings.branches).toLocaleString('bn-BD');
+      document.getElementById('stat-events').textContent = state.events.length.toLocaleString('bn-BD');
+      document.getElementById('stat-fund').textContent = formatTaka(balance);
+
+      // Home Notices
+      const homeNotices = document.getElementById('home-notices-list');
+      homeNotices.innerHTML = state.notices.slice(0, 3).map(n => `
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:border-emerald-300 transition">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <h4 class="font-bold text-emeraldDeep text-sm sm:text-base">${n.title}</h4>
+            <span class="text-xs text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full shrink-0">${n.date}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600">${n.body}</p>
+        </div>
+      `).join('');
+
+      // Home Events
+      const homeEvents = document.getElementById('home-events-list');
+      homeEvents.innerHTML = state.events.slice(0, 2).map(ev => `
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-emerald-50 text-emeraldDeep text-xs font-bold mb-2">
+              <i class="fa-regular fa-calendar mr-1"></i> ${ev.date}
+            </span>
+            <h4 class="font-bold text-slate-800 text-base">${ev.title}</h4>
+            <p class="text-xs text-slate-500 mt-1"><i class="fa-solid fa-location-dot text-goldAccent mr-1"></i> ${ev.location}</p>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2 line-clamp-2">${ev.desc}</p>
+          </div>
+          <button onclick="switchTab('events')" class="mt-4 w-full py-2 rounded-xl bg-emerald-50 hover:bg-emeraldDeep hover:text-white text-emeraldDeep text-xs font-bold transition cursor-pointer">
+            বিস্তারিত ও রেজিস্ট্রেশন
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // Leadership on About Page
+    function renderLeadership() {
+      const grid = document.getElementById('about-leadership-grid');
+      const leaders = state.members.filter(m => m.committee === 'কেন্দ্রীয়');
+      grid.innerHTML = leaders.map(l => `
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm text-center">
+          <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emeraldDeep flex items-center justify-center text-2xl font-bold mb-3 border-2 border-goldAccent/50">
+            <i class="fa-solid fa-user-tie"></i>
+          </div>
+          <h4 class="font-bold text-emeraldDeep">${l.name}</h4>
+          <p class="text-xs font-semibold text-goldAccent mt-0.5">${l.role}</p>
+          <p class="text-xs text-slate-500 mt-1">${l.branch}</p>
+        </div>
+      `).join('');
+    }
+
+    // Members CRUD
+    function openMemberForm() {
+      document.getElementById('member-form-card').classList.remove('hidden');
+      document.getElementById('member-form-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    function closeMemberForm() {
+      document.getElementById('member-form-card').classList.add('hidden');
+    }
+
+    function handleAddMember(e) {
+      e.preventDefault();
+      const newMem = {
+        id: Date.now(),
+        name: document.getElementById('mem-name').value.trim(),
+        role: document.getElementById('mem-role').value,
+        branch: document.getElementById('mem-branch').value.trim(),
+        phone: document.getElementById('mem-phone').value.trim(),
+        blood: document.getElementById('mem-blood').value,
+        committee: document.getElementById('mem-committee').value
+      };
+      state.members.unshift(newMem);
+      saveState();
+      e.target.reset();
+      closeMemberForm();
+      renderAll();
+      showToast('নতুন সদস্য সফলভাবে নিবন্ধিত হয়েছে!');
+    }
+
+    function deleteMember(id) {
+      state.members = state.members.filter(m => m.id !== id);
+      saveState();
+      renderAll();
+      showToast('সদস্যের তথ্য মুছে ফেলা হয়েছে।', 'info');
+    }
+
+    function renderMembers() {
+      const q = (document.getElementById('member-search').value || '').toLowerCase();
+      const filter = document.getElementById('member-filter').value;
+      const tbody = document.getElementById('members-table-body');
+
+      const filtered = state.members.filter(m => {
+        const matchFilter = filter === 'all' || m.committee === filter;
+        const matchSearch = m.name.toLowerCase().includes(q) || m.branch.toLowerCase().includes(q) || m.phone.includes(q);
+        return matchFilter && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="p-8 text-center text-slate-500">কোনো সদস্য পাওয়া যায়নি।</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(m => `
+        <tr class="hover:bg-emerald-50/40 transition">
+          <td class="p-4 font-semibold text-slate-800">${m.name}</td>
+          <td class="p-4"><span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emeraldDeep text-xs font-semibold">${m.role}</span></td>
+          <td class="p-4 text-slate-600">${m.branch}</td>
+          <td class="p-4 font-mono text-slate-700">${m.phone}</td>
+          <td class="p-4 text-center"><span class="px-2 py-0.5 rounded bg-rose-50 text-rose-700 font-bold text-xs">${m.blood}</span></td>
+          <td class="p-4 admin-only ${state.isAdmin ? '' : 'hidden'} text-right">
+            <button onclick="deleteMember(${m.id})" class="text-rose-500 hover:text-rose-700 text-xs font-semibold cursor-pointer"><i class="fa-solid fa-trash"></i></button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // Finance CRUD & Donation
+    function renderFinance() {
+      const income = state.transactions.filter(t => t.type === 'income').reduce((a, b) => a + Number(b.amount), 0);
+      const expense = state.transactions.filter(t => t.type === 'expense').reduce((a, b) => a + Number(b.amount), 0);
+      const balance = income - expense;
+
+      document.getElementById('fin-total-income').textContent = formatTaka(income);
+      document.getElementById('fin-total-expense').textContent = formatTaka(expense);
+      document.getElementById('fin-balance').textContent = formatTaka(balance);
+
+      const tbody = document.getElementById('finance-table-body');
+      tbody.innerHTML = state.transactions.map(tx => `
+        <tr class="hover:bg-slate-50 transition">
+          <td class="p-3.5 text-slate-600 text-xs sm:text-sm">${tx.date}</td>
+          <td class="p-3.5 font-medium text-slate-800">${tx.title}</td>
+          <td class="p-3.5 text-slate-600 text-xs">${tx.method || 'নগদ'}</td>
+          <td class="p-3.5">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${tx.type === 'income' ? 'bg-emerald-100 text-emeraldDeep' : 'bg-rose-100 text-rose-700'}">
+              ${tx.type === 'income' ? 'আয়' : 'ব্যয়'}
+            </span>
+          </td>
+          <td class="p-3.5 text-right font-bold ${tx.type === 'income' ? 'text-emeraldDeep' : 'text-rose-600'}">
+            ${tx.type === 'income' ? '+' : '-'} ${formatTaka(tx.amount)}
+          </td>
+          <td class="p-3.5 admin-only ${state.isAdmin ? '' : 'hidden'} text-right">
+            <button onclick="deleteTransaction(${tx.id})" class="text-rose-500 hover:text-rose-700 text-xs cursor-pointer"><i class="fa-solid fa-trash"></i></button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function handleAddTransaction(e) {
+      e.preventDefault();
+      const tx = {
+        id: Date.now(),
+        date: new Date().toISOString().split('T')[0],
+        type: document.getElementById('tx-type').value,
+        title: document.getElementById('tx-title').value.trim(),
+        amount: Number(document.getElementById('tx-amount').value),
+        method: 'অ্যাডমিন এন্ট্রি'
+      };
+      state.transactions.unshift(tx);
+      saveState();
+      e.target.reset();
+      renderAll();
+      showToast('আর্থিক হিসাব সফলভাবে যুক্ত হয়েছে!');
+    }
+
+    function deleteTransaction(id) {
+      state.transactions = state.transactions.filter(t => t.id !== id);
+      saveState();
+      renderAll();
+      showToast('হিসাবের এন্ট্রি মুছে ফেলা হয়েছে।', 'info');
+    }
+
+    function handleDonationSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('don-name').value.trim();
+      const phone = document.getElementById('don-phone').value.trim();
+      const purpose = document.getElementById('don-purpose').value;
+      const method = document.getElementById('don-method').value;
+      const amount = Number(document.getElementById('don-amount').value);
+      const trx = document.getElementById('don-trx').value.trim() || ('BAY' + Math.floor(100000 + Math.random() * 900000));
+
+      state.transactions.unshift({
+        id: Date.now(),
+        date: new Date().toISOString().split('T')[0],
+        title: `দান: ${purpose} (${name})`,
+        method: method,
+        type: 'income',
+        amount: amount
+      });
+      saveState();
+      renderAll();
+
+      // Show Receipt
+      document.getElementById('receipt-id').textContent = trx;
+      document.getElementById('receipt-body').innerHTML = `
+        <p><strong>দাতার নাম:</strong> ${name} (${phone})</p>
+        <p><strong>খাত:</strong> ${purpose}</p>
+        <p><strong>মাধ্যম:</strong> ${method}</p>
+        <p><strong>পরিমাণ:</strong> ${formatTaka(amount)}</p>
+      `;
+      document.getElementById('donation-receipt').classList.remove('hidden');
+      e.target.reset();
+      showToast('দান সফলভাবে গৃহীত হয়েছে! জাযাকাল্লাহু খাইরান।');
+    }
+
+    // Events CRUD
+    function renderEvents() {
+      const grid = document.getElementById('events-grid');
+      grid.innerHTML = state.events.map(ev => `
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full bg-emerald-50 text-emeraldDeep text-xs font-bold"><i class="fa-regular fa-calendar mr-1"></i> ${ev.date}</span>
+              <button onclick="deleteEvent(${ev.id})" class="admin-only ${state.isAdmin ? '' : 'hidden'} text-rose-500 hover:text-rose-700 text-xs cursor-pointer"><i class="fa-solid fa-trash"></i></button>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800">${ev.title}</h3>
+            <p class="text-xs text-amber-700 font-medium mt-1"><i class="fa-solid fa-location-dot mr-1"></i> ${ev.location}</p>
+            <p class="text-sm text-slate-600 mt-3 leading-relaxed">${ev.desc || ''}</p>
+          </div>
+          <button onclick="showToast('ইভেন্ট রেজিস্ট্রেশন অনুরোধ সফলভাবে গৃহীত হয়েছে!')" class="mt-5 w-full py-2.5 rounded-xl bg-emeraldDeep hover:bg-emeraldMid text-white text-sm font-semibold transition cursor-pointer">
+            অংশগ্রহণ নিশ্চিত করুন
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function handleAddEvent(e) {
+      e.preventDefault();
+      state.events.unshift({
+        id: Date.now(),
+        title: document.getElementById('ev-title').value.trim(),
+        date: document.getElementById('ev-date').value,
+        location: document.getElementById('ev-location').value.trim(),
+        desc: document.getElementById('ev-desc').value.trim()
+      });
+      saveState();
+      e.target.reset();
+      renderAll();
+      showToast('নতুন ইভেন্ট সফলভাবে প্রকাশিত হয়েছে!');
+    }
+
+    function deleteEvent(id) {
+      state.events = state.events.filter(ev => ev.id !== id);
+      saveState();
+      renderAll();
+      showToast('ইভেন্ট মুছে ফেলা হয়েছে।', 'info');
+    }
+
+    // Notices CRUD
+    function renderNotices() {
+      const list = document.getElementById('notices-full-list');
+      list.innerHTML = state.notices.map(n => `
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full"><i class="fa-solid fa-bullhorn mr-1"></i> ${n.date}</span>
+              <button onclick="deleteNotice(${n.id})" class="admin-only ${state.isAdmin ? '' : 'hidden'} text-rose-500 hover:text-rose-700 text-xs cursor-pointer"><i class="fa-solid fa-trash"></i></button>
+            </div>
+            <h4 class="font-bold text-emeraldDeep text-lg">${n.title}</h4>
+            <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">${n.body}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function handleAddNotice(e) {
+      e.preventDefault();
+      state.notices.unshift({
+        id: Date.now(),
+        date: new Date().toISOString().split('T')[0],
+        title: document.getElementById('not-title').value.trim(),
+        body: document.getElementById('not-body').value.trim()
+      });
+      saveState();
+      e.target.reset();
+      renderAll();
+      showToast('নতুন নোটিশ প্রকাশিত হয়েছে!');
+    }
+
+    function deleteNotice(id) {
+      state.notices = state.notices.filter(n => n.id !== id);
+      saveState();
+      renderAll();
+      showToast('নোটিশ মুছে ফেলা হয়েছে।', 'info');
+    }
+
+    // Admin Logo Upload (Facebook Logo Replacement)
+    function handleLogoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        state.settings.customLogo = e.target.result;
+        saveState();
+        renderLogos();
+        showToast('নতুন লোগো সফলভাবে আপলোড ও সেভ হয়েছে!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetLogoToDefault() {
+      state.settings.customLogo = null;
+      saveState();
+      renderLogos();
+      showToast('ডিফল্ট লোগো পুনরায় সেট করা হয়েছে।', 'info');
+    }
+
+    function handleSaveSettings(e) {
+      e.preventDefault();
+      state.settings.name = document.getElementById('set-org-name').value.trim() || state.settings.name;
+      state.settings.tagline = document.getElementById('set-org-tagline').value.trim() || state.settings.tagline;
+      state.settings.phone = document.getElementById('set-org-phone').value.trim() || state.settings.phone;
+      state.settings.address = document.getElementById('set-org-address').value.trim() || state.settings.address;
+      saveState();
+      renderSettings();
+      showToast('সংগঠনের তথ্য সফলভাবে আপডেট হয়েছে!');
+    }
+
+    function exportData() {
+      const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(state, null, 2));
+      const a = document.createElement('a');
+      a.href = dataStr;
+      a.download = 'ahlehadith-jubosangha-backup.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast('ব্যাকআপ ফাইল ডাউনলোড শুরু হয়েছে।');
+    }
+
+    function resetAllData() {
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      renderAll();
+      showToast('সকল ডেটা ডিফল্ট অবস্থায় রিসেট হয়েছে।', 'info');
+    }
+
+    function renderAll() {
+      renderLogos();
+      renderSettings();
+      applyRoleView();
+      renderDashboard();
+      renderLeadership();
+      renderMembers();
+      renderFinance();
+      renderEvents();
+      renderNotices();
+    }
+
+    // Initialize Application
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+      switchTab('home');
+    });
+  </script>
+</body>
+</html>
